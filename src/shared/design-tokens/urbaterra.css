@@ -1,0 +1,52 @@
+:root {
+  --font-family-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-forest: #313a1f;
+  --color-brand-moss: #7a8760;
+  --color-brand-accent: #c8b273;
+  --color-brand-sand: #d8d2c5;
+  --color-brand-charcoal: #1b1b1b;
+  --color-brand-cloud: #e5e5e5;
+  --color-brand-ivory: #f8f6f2;
+
+  --color-surface-base: var(--color-brand-ivory);
+  --color-surface-raised: #ffffff;
+  --color-surface-muted: #f1ede4;
+  --color-ink-primary: var(--color-brand-charcoal);
+  --color-ink-secondary: #4f4f4f;
+  --color-border-subtle: #d9d2c4;
+
+  --color-success: #23603e;
+  --color-warning: #8b5e00;
+  --color-error: #a53b3b;
+  --color-info: #1f4b7a;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --shadow-soft: 0 16px 48px rgba(27, 27, 27, 0.08);
+  --shadow-outline: 0 0 0 1px rgba(49, 58, 31, 0.08);
+}
+
+@theme inline {
+  --font-sans: var(--font-family-sans);
+  --color-background: var(--color-surface-base);
+  --color-foreground: var(--color-ink-primary);
+  --color-brand-forest: var(--color-brand-forest);
+  --color-brand-moss: var(--color-brand-moss);
+  --color-brand-accent: var(--color-brand-accent);
+  --color-brand-sand: var(--color-brand-sand);
+  --color-brand-charcoal: var(--color-brand-charcoal);
+  --color-brand-cloud: var(--color-brand-cloud);
+  --color-brand-ivory: var(--color-brand-ivory);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+  --color-info: var(--color-info);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+}

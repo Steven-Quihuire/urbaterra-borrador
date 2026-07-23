@@ -1,0 +1,70 @@
+schema: spec-driven
+
+context: |
+  Project: Urbaterra
+  State: Greenfield workspace only; no application scaffold detected yet.
+  Intended stack: Next.js + React + Tailwind CSS.
+  Architecture target: Screaming + Clean React modules when implementation begins.
+  Testing: Unknown; package.json and test tooling are not present yet.
+  Reference site: https://www.plusvalia.com/
+  UI copy rule: Product-facing UI copy should prioritize Spanish for Urbaterra.
+
+rules:
+  proposal:
+    - State when a proposal is greenfield versus modifying existing code.
+    - Note any cloning scope against external references before implementation.
+  specs:
+    - Use Given/When/Then for scenarios.
+    - Use RFC 2119 keywords (MUST, SHOULD, MAY).
+    - Keep technical artifacts in English unless the artifact is product-facing UI copy for Urbaterra.
+  design:
+    - Use screaming-first domain naming at the top level.
+    - Keep module boundaries explicit: domain, application, infrastructure, presentation.
+  tasks:
+    - Group by phase and keep tasks completable in one session.
+    - Respect force-chained PR strategy and 800 changed-line review budget.
+  apply:
+    guidelines:
+      - Follow Next.js App Router conventions if the app is scaffolded later.
+      - Prefer Tailwind utilities and keep business logic out of presentation.
+    tdd: false
+    test_command: ""
+  verify:
+    test_command: ""
+    build_command: ""
+    coverage_threshold: 0
+  archive:
+    - Confirm the real app scaffold exists before archiving any greenfield change.
+
+strict_tdd: false
+
+testing:
+  detected_at: "2026-07-23"
+  evidence: "No package.json, test config, or runner detected in the workspace."
+  runner:
+    available: false
+    framework: unknown
+    command: ""
+  layers:
+    unit:
+      available: false
+      tool: unknown
+    integration:
+      available: false
+      tool: unknown
+    e2e:
+      available: false
+      tool: unknown
+  coverage:
+    available: false
+    command: ""
+  quality:
+    linter:
+      available: false
+      command: ""
+    type_checker:
+      available: false
+      command: ""
+    formatter:
+      available: false
+      command: ""
