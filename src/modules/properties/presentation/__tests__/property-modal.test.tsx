@@ -42,7 +42,8 @@ describe("PropertiesCatalogPage modal flow", () => {
     expect(within(dialog).getByRole("tabpanel", { name: /cotizador/i })).toBeInTheDocument();
     expect(within(dialog).getByText(/estimación ilustrativa/i)).toBeInTheDocument();
 
-    const prequalificationButton = within(dialog).getByRole("button", { name: /precalificarme/i });
+    expect(within(dialog).queryByRole("button", { name: /precalificarme/i })).not.toBeInTheDocument();
+    expect(within(dialog).getByRole("tabpanel", { name: /cotizador/i })).toBeInTheDocument();
 
     await user.tab();
     expect(within(dialog).getByRole("spinbutton", { name: /entrada estimada/i })).toHaveFocus();
@@ -53,7 +54,13 @@ describe("PropertiesCatalogPage modal flow", () => {
     await user.tab();
     await user.tab();
     await user.tab();
-    expect(prequalificationButton).toHaveFocus();
+    expect(within(dialog).getByRole("button", { name: /agregar .* a favoritos/i })).toHaveFocus();
+
+    await user.tab();
+    expect(within(dialog).getByRole("button", { name: /agregar .* a collate/i })).toHaveFocus();
+
+    await user.tab();
+    expect(within(dialog).getByRole("button", { name: /compartir/i })).toHaveFocus();
 
     await user.tab();
     expect(closeButton).toHaveFocus();

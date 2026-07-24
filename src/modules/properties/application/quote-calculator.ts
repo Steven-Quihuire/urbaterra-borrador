@@ -11,8 +11,8 @@ export function calculateIllustrativeQuote(input: QuoteInput): QuoteEstimate {
     financedUsd === 0
       ? 0
       : Math.round(
-          (financedUsd * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -input.termMonths)),
-        );
+        (financedUsd * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -input.termMonths)),
+      );
 
   return {
     entryAmountUsd,
