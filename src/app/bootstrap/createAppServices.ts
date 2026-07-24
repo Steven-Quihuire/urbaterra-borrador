@@ -2,7 +2,7 @@ import { createListProperties } from "@/modules/properties/application/list-prop
 import { MockPropertyRepository } from "@/modules/properties/infrastructure/propertyRepository";
 
 export type PublicRoute = {
-  href: "/" | "/properties" | "/contact";
+  href: "/" | "/properties" | "/collate" | "/contact";
   label: string;
   searchLabel: string;
 };
@@ -96,6 +96,7 @@ export type AppServices = {
 const publicRoutes: PublicRoute[] = [
   { href: "/", label: "Inicio", searchLabel: "Buscar en inicio" },
   { href: "/properties", label: "Propiedades", searchLabel: "Buscar propiedades" },
+  { href: "/collate", label: "Collate", searchLabel: "Comparar propiedades" },
   { href: "/contact", label: "Contacto", searchLabel: "Ir a contacto" },
 ];
 
@@ -116,7 +117,7 @@ export function createAppServices(): AppServices {
       footerColumns: [
         {
           title: "Explorar",
-          items: ["Inicio", "Propiedades", "Contacto"],
+          items: ["Inicio", "Propiedades", "Collate", "Contacto"],
         },
         {
           title: "Ecosistema",

@@ -1,5 +1,20 @@
 import type { PropertyItem } from "@/modules/properties/domain/property";
 
+const urls = [
+  "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1600585153490-76fb20a32601?auto=format&fit=crop&w=900&q=80",
+];
+
 export const mockProperties: PropertyItem[] = [
   {
     id: "quito-gonzalez-suarez-001",
@@ -13,8 +28,10 @@ export const mockProperties: PropertyItem[] = [
     bathrooms: 3,
     areaM2: 162,
     image: "Sierra urbana · vista elevada",
+    imageUrl: urls[0],
     badges: ["Vista", "2 parqueos", "Listo para habitar"],
     summary: "Ubicación residencial alta, acabados cálidos y salida rápida hacia La Coruña y La Floresta.",
+    pricePerM2: 1531, zoneAveragePricePerM2: 1680, estimatedAppreciation1Y: 4.8, estimatedAppreciation3Y: 15.2, estimatedMonthlyRent: 1450, grossYield: 7.0, demandScore: 82, liquidityScore: 78, confidence: 72, sourceLabel: "Benchmark Ecuador ilustrativo",
   },
   {
     id: "cumbaya-la-primavera-002",
@@ -28,8 +45,10 @@ export const mockProperties: PropertyItem[] = [
     bathrooms: 4,
     areaM2: 245,
     image: "Valle residencial · jardín privado",
+    imageUrl: urls[1],
     badges: ["Conjunto", "Patio", "Cerca de colegios"],
     summary: "Casa amplia con patio y estudio, pensada para familias que buscan valle y conectividad.",
+    pricePerM2: 1302, zoneAveragePricePerM2: 1425, estimatedAppreciation1Y: 5.4, estimatedAppreciation3Y: 17.8, estimatedMonthlyRent: 1850, grossYield: 7.0, demandScore: 78, liquidityScore: 70, confidence: 70, sourceLabel: "Benchmark Ecuador ilustrativo",
   },
   {
     id: "tumbaco-la-vi-a-003",
@@ -43,8 +62,10 @@ export const mockProperties: PropertyItem[] = [
     bathrooms: 1,
     areaM2: 64,
     image: "Conectividad rápida · perfil ejecutivo",
+    imageUrl: urls[2],
     badges: ["Amoblable", "Cowork cercano", "Alta demanda"],
     summary: "Activo compacto para vivir o rentar con acceso ágil al aeropuerto y corredores del valle.",
+    pricePerM2: 1750, zoneAveragePricePerM2: 1810, estimatedAppreciation1Y: 5.9, estimatedAppreciation3Y: 19.1, estimatedMonthlyRent: 760, grossYield: 8.1, demandScore: 86, liquidityScore: 84, confidence: 74, sourceLabel: "Benchmark Ecuador ilustrativo",
   },
   {
     id: "guayaquil-puerto-santa-ana-004",
@@ -57,8 +78,10 @@ export const mockProperties: PropertyItem[] = [
     bathrooms: 2,
     areaM2: 118,
     image: "Ribera activa · uso corporativo",
+    imageUrl: urls[3],
     badges: ["Lobby", "Vista río", "Zona premium"],
     summary: "Espacio corporativo en un nodo de servicios, gastronomía y conexión ejecutiva.",
+    pricePerM2: 1576, zoneAveragePricePerM2: 1660, estimatedAppreciation1Y: 4.1, estimatedAppreciation3Y: 12.8, estimatedMonthlyRent: 1450, grossYield: 9.4, demandScore: 80, liquidityScore: 73, confidence: 68, sourceLabel: "Benchmark Ecuador ilustrativo",
   },
   {
     id: "samborondon-isla-mocoli-005",
@@ -72,8 +95,10 @@ export const mockProperties: PropertyItem[] = [
     bathrooms: 5,
     areaM2: 310,
     image: "Urbanización premium · diseño contemporáneo",
+    imageUrl: urls[4],
     badges: ["Piscina", "Doble sala", "Acabados premium"],
     summary: "Residencia de alto perfil con áreas sociales abiertas y urbanización cerrada.",
+    pricePerM2: 1500, zoneAveragePricePerM2: 1610, estimatedAppreciation1Y: 5.2, estimatedAppreciation3Y: 17.1, estimatedMonthlyRent: 2550, grossYield: 6.6, demandScore: 75, liquidityScore: 64, confidence: 69, sourceLabel: "Benchmark Ecuador ilustrativo",
   },
   {
     id: "manta-barbasquillo-006",
@@ -87,8 +112,10 @@ export const mockProperties: PropertyItem[] = [
     bathrooms: 2,
     areaM2: 124,
     image: "Costa dinámica · renta vacacional",
+    imageUrl: urls[5],
     badges: ["Balcón", "Amenidades", "Potencial Airbnb"],
     summary: "Unidad costera con vista abierta y atractivo para uso mixto residencial o vacacional.",
+    pricePerM2: 1847, zoneAveragePricePerM2: 1920, estimatedAppreciation1Y: 6.2, estimatedAppreciation3Y: 21.4, estimatedMonthlyRent: 1650, grossYield: 8.6, demandScore: 79, liquidityScore: 68, confidence: 65, sourceLabel: "Benchmark Ecuador ilustrativo",
   },
   {
     id: "cuenca-puertas-del-sol-007",
@@ -102,8 +129,10 @@ export const mockProperties: PropertyItem[] = [
     bathrooms: 2,
     areaM2: 136,
     image: "Azuay residencial · entorno consolidado",
+    imageUrl: urls[6],
     badges: ["Terraza", "Bodega", "Zona caminable"],
     summary: "Producto residencial para familias que valoran barrio consolidado y acceso a servicios.",
+    pricePerM2: 1283, zoneAveragePricePerM2: 1360, estimatedAppreciation1Y: 4.5, estimatedAppreciation3Y: 14.0, estimatedMonthlyRent: 1050, grossYield: 7.2, demandScore: 77, liquidityScore: 75, confidence: 71, sourceLabel: "Benchmark Ecuador ilustrativo",
   },
   {
     id: "daule-la-rioja-008",
@@ -115,8 +144,10 @@ export const mockProperties: PropertyItem[] = [
     status: "venta",
     areaM2: 420,
     image: "Expansión suburbana · lote urbanizado",
+    imageUrl: urls[7],
     badges: ["Esquinero", "Listo para construir", "Acceso controlado"],
     summary: "Lote para vivienda o desarrollo liviano en uno de los corredores de mayor crecimiento.",
+    pricePerM2: 233, zoneAveragePricePerM2: 255, estimatedAppreciation1Y: 6.8, estimatedAppreciation3Y: 23.5, estimatedMonthlyRent: undefined, grossYield: undefined, demandScore: 73, liquidityScore: 61, confidence: 62, sourceLabel: "Benchmark Ecuador ilustrativo",
   },
   {
     id: "quito-carolina-009",
@@ -130,8 +161,10 @@ export const mockProperties: PropertyItem[] = [
     bathrooms: 1,
     areaM2: 58,
     image: "Núcleo financiero · alta liquidez",
+    imageUrl: urls[8],
     badges: ["Amoblada", "Edificio nuevo", "Zona corporativa"],
     summary: "Suite lista para rotación ejecutiva, con alta demanda por ubicación financiera.",
+    pricePerM2: 2233, zoneAveragePricePerM2: 2310, estimatedAppreciation1Y: 4.6, estimatedAppreciation3Y: 14.8, estimatedMonthlyRent: 920, grossYield: 8.5, demandScore: 91, liquidityScore: 88, confidence: 76, sourceLabel: "Benchmark Ecuador ilustrativo",
   },
   {
     id: "guayaquil-via-costa-010",
@@ -145,8 +178,10 @@ export const mockProperties: PropertyItem[] = [
     bathrooms: 2,
     areaM2: 92,
     image: "Preventa costera · amenidades familiares",
+    imageUrl: urls[9],
     badges: ["Preventa", "Club social", "Etapa inicial"],
     summary: "Proyecto pensado para primera vivienda con ticket accesible y amenidades comunitarias.",
+    pricePerM2: 1696, zoneAveragePricePerM2: 1780, estimatedAppreciation1Y: 6.1, estimatedAppreciation3Y: 21.0, estimatedMonthlyRent: 920, grossYield: 7.1, demandScore: 81, liquidityScore: 67, confidence: 63, sourceLabel: "Benchmark Ecuador ilustrativo",
   },
   {
     id: "cuenca-misicata-011",
@@ -160,8 +195,10 @@ export const mockProperties: PropertyItem[] = [
     bathrooms: 3,
     areaM2: 178,
     image: "Crecimiento residencial · entrega futura",
+    imageUrl: urls[10],
     badges: ["Preventa", "Patio", "Financiamiento referencial"],
     summary: "Oferta de etapa temprana para compradores que priorizan expansión residencial de Cuenca.",
+    pricePerM2: 1191, zoneAveragePricePerM2: 1275, estimatedAppreciation1Y: 5.0, estimatedAppreciation3Y: 16.3, estimatedMonthlyRent: 1250, grossYield: 7.1, demandScore: 74, liquidityScore: 66, confidence: 64, sourceLabel: "Benchmark Ecuador ilustrativo",
   },
   {
     id: "tumbaco-puembo-012",
@@ -173,7 +210,9 @@ export const mockProperties: PropertyItem[] = [
     status: "venta",
     areaM2: 1260,
     image: "Valle amplio · perfil patrimonial",
+    imageUrl: urls[11],
     badges: ["Frente amplio", "Zona campestre", "Ideal proyecto"],
     summary: "Terreno de mayor metraje para desarrollo residencial o casa patrimonial en el valle.",
+    pricePerM2: 218, zoneAveragePricePerM2: 235, estimatedAppreciation1Y: 6.5, estimatedAppreciation3Y: 22.2, estimatedMonthlyRent: undefined, grossYield: undefined, demandScore: 69, liquidityScore: 58, confidence: 60, sourceLabel: "Benchmark Ecuador ilustrativo",
   },
 ];

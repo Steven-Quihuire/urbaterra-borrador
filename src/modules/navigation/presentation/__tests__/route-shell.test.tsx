@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { createAppServices } from "@/app/bootstrap/createAppServices";
@@ -19,9 +19,8 @@ describe("RouteShell", () => {
       link.getAttribute("href"),
     );
 
-    expect(routeLinks).toEqual(["/", "/properties", "/contact"]);
-    expect(screen.getByRole("link", { name: "Propiedades" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("search")).toBeInTheDocument();
+    expect(routeLinks).toEqual(["/", "/properties", "/collate"]);
+    expect(within(navigation).getByRole("link", { name: "Propiedades" })).toHaveAttribute("aria-current", "page");
   });
 
   it("supports keyboard focus across the public shell links", async () => {
@@ -33,17 +32,24 @@ describe("RouteShell", () => {
         <div>Contenido</div>
       </RouteShell>,
     );
+    const navigation = screen.getByRole("navigation", { name: /navegación principal/i });
 
     await user.tab();
-    expect(screen.getByRole("link", { name: "Urbaterra" })).toHaveFocus();
+    expect(screen.getAllByRole("link", { name: "Urbaterra" })[0]).toHaveFocus();
 
     await user.tab();
-    expect(screen.getByRole("link", { name: "Inicio" })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "Home" })).toHaveFocus();
 
     await user.tab();
-    expect(screen.getByRole("link", { name: "Propiedades" })).toHaveFocus();
+    expect(within(navigation).getByRole("link", { name: "Propiedades" })).toHaveFocus();
 
     await user.tab();
-    expect(screen.getByRole("link", { name: "Contacto" })).toHaveFocus();
+    expect(within(navigation).getByRole("link", { name: "Collate" })).toHaveFocus();
+
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Favoritos" })).toHaveFocus();
+
+    await user.tab();
+    expect(screen.getAllByRole("link", { name: "Contacto" })[0]).toHaveFocus();
   });
 });

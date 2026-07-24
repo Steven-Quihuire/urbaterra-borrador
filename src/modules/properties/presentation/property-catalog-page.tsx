@@ -8,6 +8,7 @@ import { defaultPropertyCatalogFilters, type PropertyCatalogFilters, type Proper
 import { RouteShell } from "@/modules/navigation";
 import { Chip } from "@/shared/ui/chip";
 import { Container } from "@/shared/ui/container";
+import { Search } from "lucide-react";
 
 import { PropertyCard } from "./property-card";
 import { PropertyFilters } from "./property-filters";
@@ -37,37 +38,33 @@ export function PropertiesCatalogPage({ shell, properties }: PropertiesCatalogPa
   const availableCities = useMemo(() => sortCities(properties), [properties]);
 
   const filteredProperties = useMemo(() => listProperties(filters), [filters, listProperties]);
+  const heroImage = properties[0]?.imageUrl ?? "/img/mountains.jpg";
 
   return (
     <RouteShell shell={shell} activeHref="/properties">
-      <section className="border-b border-[var(--color-border-subtle)] bg-[linear-gradient(180deg,#f8f6f2_0%,#efe7d7_52%,#f8f6f2_100%)] py-14 lg:py-18">
+      <section className="relative isolate overflow-hidden border-b border-[var(--color-border-subtle)] py-16 lg:py-24">
+        <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 -z-20 size-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(15,42,32,0.92)_0%,rgba(15,42,32,0.72)_48%,rgba(15,42,32,0.38)_100%)]" />
         <Container>
-          <Chip>Marketplace inmobiliario · Ecuador</Chip>
-          <div className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <h1 className="max-w-4xl text-5xl font-extrabold tracking-[-0.05em] text-[var(--color-brand-forest)] lg:text-6xl">
-                Catálogo visual para comparar vivienda, inversión y proyectos en USD.
-              </h1>
-              <p className="mt-5 max-w-3xl text-base leading-8 text-[var(--color-ink-secondary)]">
-                La ruta replica una lógica ecommerce: filtrás a la izquierda, comparás productos a la
-                derecha y abrís un modal para revisar detalles o cotizar de forma ilustrativa.
-              </p>
-            </div>
-
-            <div className="grid gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-white p-5 shadow-[var(--shadow-outline)] sm:grid-cols-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-brand-moss)]">Inventario</p>
-                <p className="mt-2 text-2xl font-extrabold text-[var(--color-brand-charcoal)]">12</p>
-              </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-brand-moss)]">Ciudades</p>
-                <p className="mt-2 text-2xl font-extrabold text-[var(--color-brand-charcoal)]">8</p>
-              </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-brand-moss)]">Moneda</p>
-                <p className="mt-2 text-2xl font-extrabold text-[var(--color-brand-charcoal)]">USD</p>
-              </div>
-            </div>
+          <div className="max-w-3xl text-white">
+            <Chip>Propiedades en Ecuador</Chip>
+            <p className="mt-7 text-xs font-semibold uppercase tracking-[0.2em] text-white/75">Encontrá tu próximo lugar</p>
+            <h1 className="mt-4 max-w-2xl text-5xl font-extrabold leading-[0.98] tracking-[-0.05em] lg:text-7xl">
+              Espacios para vivir lo que imaginás.
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-7 text-white/80">
+              Explorá casas, departamentos y proyectos seleccionados en las mejores zonas de Ecuador.
+            </p>
+            <label className="mt-8 flex max-w-2xl items-center gap-3 rounded-[var(--radius-md)] bg-white p-2 shadow-[var(--shadow-soft)] focus-within:ring-2 focus-within:ring-white">
+              <Search aria-hidden="true" size={21} className="ml-2 text-[var(--color-brand-moss)]" />
+              <span className="sr-only">Buscar por zona o proyecto</span>
+              <input
+                value={filters.search}
+                onChange={(event) => setFilters({ ...filters, search: event.target.value })}
+                placeholder="¿Dónde querés vivir?"
+                className="min-h-11 min-w-0 flex-1 bg-transparent px-1 text-sm text-[var(--color-ink-primary)] outline-none placeholder:text-[var(--color-ink-secondary)]"
+              />
+            </label>
           </div>
         </Container>
       </section>
@@ -76,19 +73,7 @@ export function PropertiesCatalogPage({ shell, properties }: PropertiesCatalogPa
         <Container className="grid gap-8 lg:grid-cols-[300px_minmax(0,1fr)]">
           <PropertyFilters filters={filters} availableCities={availableCities} onChange={setFilters} />
 
-          <div>
-            <div className="flex flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-white p-5 shadow-[var(--shadow-outline)] sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-brand-moss)]">Resultados</p>
-                <h2 className="mt-2 text-2xl font-bold text-[var(--color-brand-forest)]">
-                  {filteredProperties.length} propiedades para explorar
-                </h2>
-              </div>
-              <p className="max-w-xl text-sm leading-7 text-[var(--color-ink-secondary)]">
-                Mock data local con contexto de Quito, Cumbayá, Tumbaco, Guayaquil, Samborondón, Manta,
-                Cuenca y Daule.
-              </p>
-            </div>
+          <div className="-mt-5">
 
             {filteredProperties.length === 0 ? (
               <div className="mt-6 rounded-[var(--radius-lg)] border border-dashed border-[var(--color-border-subtle)] bg-white p-10 text-center shadow-[var(--shadow-outline)]">
@@ -100,7 +85,7 @@ export function PropertiesCatalogPage({ shell, properties }: PropertiesCatalogPa
                 </p>
               </div>
             ) : (
-              <div className="mt-6 grid gap-6 xl:grid-cols-2">
+              <div className="mt-6 grid gap-5 md:grid-cols-2 2xl:grid-cols-4">
                 {filteredProperties.map((property) => (
                   <PropertyCard key={property.id} property={property} onOpen={setSelectedProperty} />
                 ))}
